@@ -1,10 +1,10 @@
-name: Build vdcrpt-android APK
+name: Build gummyvdcrpt-android APK
 
 on:
   workflow_dispatch:
   push:
     paths:
-      - 'vdcrpt-android-port.zip'
+      - 'gummyvdcrpt-android-port.zip'
       - '.github/workflows/build-from-zip.yml'
 
 jobs:
@@ -20,12 +20,12 @@ jobs:
         run: |
           rm -rf work
           mkdir work
-          unzip -q vdcrpt-android-port.zip -d work
-          cp -a work/vdcrpt-android-port/. .
+          unzip -q gummyvdcrpt-android-port.zip -d work
+          cp -a work/gummyvdcrpt-android-port/. .
 
       - name: Fix Android package ID
         run: |
-          sed -i 's/io.github.pappoliver72.vdcrpt/io.github.pappoliver681.vdcrptandroid/g' src/Vdcrpt.Android/Vdcrpt.Android.csproj
+          sed -i 's/io.github.Gummy72-dev.gummyvdcrpt/io.github.Gummy72-dev.gummyvdcrptandroid/g' src/GummyVdcrpt.Android/GummyVdcrpt.Android.csproj
 
       - name: Set up .NET 10
         uses: actions/setup-dotnet@v4
@@ -56,20 +56,20 @@ jobs:
           ./scripts/build-ffmpeg-android.sh
 
       - name: Restore
-        run: dotnet restore src/Vdcrpt.Android/Vdcrpt.Android.csproj
+        run: dotnet restore src/GummyVdcrpt.Android/GummyVdcrpt.Android.csproj
 
       - name: Build APK
-        run: dotnet publish src/Vdcrpt.Android/Vdcrpt.Android.csproj -c Release -f net10.0-android -r android-arm64 -p:AndroidPackageFormats=apk
+        run: dotnet publish src/GummyVdcrpt.Android/GummyVdcrpt.Android.csproj -c Release -f net10.0-android -r android-arm64 -p:AndroidPackageFormats=apk
 
       - name: Collect APK
         run: |
           mkdir -p artifacts
-          find src/Vdcrpt.Android/bin/Release -type f -name '*.apk' -print -exec cp {} artifacts/ \;
+          find src/GummyVdcrpt.Android/bin/Release -type f -name '*.apk' -print -exec cp {} artifacts/ \;
           ls -lah artifacts
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: vdcrpt-android-arm64
+          name: gummyvdcrpt-android-arm64
           path: artifacts/*.apk
           if-no-files-found: error
